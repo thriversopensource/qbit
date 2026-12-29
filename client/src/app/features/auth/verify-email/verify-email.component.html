@@ -1,0 +1,15 @@
+<section class="qbit-card">
+  @if (done()) {
+    <h1>{{ copy().doneTitle }}</h1>
+    <p>{{ copy().doneText }}</p>
+    <a class="qbit-btn-primary" [routerLink]="copy().next">{{ copy().nextLabel }}</a>
+  } @else {
+    <h1>{{ copy().title }}</h1>
+    <p>{{ copy().text }}</p>
+    @if (error()) {
+      <p class="qbit-error" role="alert">{{ error() }}</p>
+      <p class="qbit-muted">You can get a new link from <a [routerLink]="copy().next">{{ copy().nextName }}</a>.</p>
+    }
+    <button type="button" class="qbit-btn-primary" [disabled]="busy()" (click)="confirm()">{{ copy().button }}</button>
+  }
+</section>

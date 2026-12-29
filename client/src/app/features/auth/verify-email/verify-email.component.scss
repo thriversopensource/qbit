@@ -1,0 +1,25 @@
+:host {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 6vh, 4rem) var(--page-gutter);
+}
+
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  width: min(26.25rem, 100%);
+  padding: clamp(1.25rem, 5vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (max-width: 40rem) {
+  :host {
+    flex: 1;
+  }
+}

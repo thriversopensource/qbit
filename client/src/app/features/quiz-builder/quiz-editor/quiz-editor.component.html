@@ -1,0 +1,92 @@
+<div class="qbit-page">
+  <h1>{{ id() ? 'Edit quiz' : 'New quiz' }}</h1>
+
+  @if (ready()) {
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <section class="qbit-card details">
+        <label class="qbit-field">
+          Title
+          <input class="qbit-input" formControlName="title" maxlength="120" />
+        </label>
+        <label class="qbit-field">
+          Category
+          <select class="qbit-input" formControlName="category">
+            @for (category of categories(); track category) {
+              <option [value]="category">{{ category }}</option>
+            }
+          </select>
+        </label>
+      </section>
+
+      <div formArrayName="questions" class="questions">
+        @for (question of questions.controls; track question; let i = $index) {
+          <section class="qbit-card question" [formGroupName]="i">
+            <header>
+              <h2>Question {{ i + 1 }}</h2>
+              <div class="tools">
+                <button type="button" class="qbit-btn-secondary" [disabled]="$first" (click)="moveQuestion(i, -1)" [attr.aria-label]="'Move question ' + (i + 1) + ' up'">Up</button>
+                <button type="button" class="qbit-btn-secondary" [disabled]="$last" (click)="moveQuestion(i, 1)" [attr.aria-label]="'Move question ' + (i + 1) + ' down'">Down</button>
+                <button type="button" class="qbit-btn-danger" [disabled]="$count === 1" (click)="removeQuestion(i)" [attr.aria-label]="'Remove question ' + (i + 1)">Remove</button>
+              </div>
+            </header>
+
+            <label class="qbit-field">
+              Prompt
+              <textarea class="qbit-input" formControlName="prompt" rows="2" maxlength="500"></textarea>
+            </label>
+
+            <div class="code">
+              <label class="qbit-field">
+                Code snippet (optional)
+                <textarea class="qbit-input snippet" formControlName="codeSnippet" rows="6" spellcheck="false" maxlength="4000"></textarea>
+              </label>
+              <label class="qbit-field language">
+                Language
+                <input class="qbit-input" formControlName="codeLanguage" maxlength="30" />
+              </label>
+            </div>
+
+            <fieldset>
+              <legend>Options: select the correct one</legend>
+              @for (option of optionIds; track option) {
+                <div class="option" [class.correct]="question.controls.correctOptionId.value === option">
+                  <input type="radio" formControlName="correctOptionId" [value]="option" [attr.aria-label]="'Option ' + option + ' is correct'" />
+                  <span class="qbit-mono">{{ option }}</span>
+                  <ng-container formGroupName="options">
+                    <input class="qbit-input" [formControlName]="option" maxlength="200" [attr.aria-label]="'Option ' + option + ' text'" />
+                  </ng-container>
+                </div>
+              }
+            </fieldset>
+
+            <div class="numbers">
+              <label class="qbit-field">
+                Time limit in seconds (5 to 120)
+                <input class="qbit-input qbit-mono" type="number" formControlName="timeLimitSec" min="5" max="120" />
+              </label>
+              <label class="qbit-field">
+                Base points (100 to 2000)
+                <input class="qbit-input qbit-mono" type="number" formControlName="basePoints" min="100" max="2000" step="50" />
+              </label>
+            </div>
+          </section>
+        }
+      </div>
+
+      @if (error()) {
+        <p class="qbit-error" role="alert">{{ error() }}</p>
+      }
+
+      <footer>
+        <button type="button" class="qbit-btn-secondary" [disabled]="questions.length >= maxQuestions" (click)="addQuestion()">Add question</button>
+        <span class="spacer"></span>
+        <a class="qbit-btn-secondary" routerLink="/quizzes">Cancel</a>
+        <button type="submit" class="qbit-btn-primary" [disabled]="busy()">Save quiz</button>
+      </footer>
+    </form>
+  } @else if (error()) {
+    <p class="qbit-error" role="alert">{{ error() }}</p>
+  } @else {
+    <p class="qbit-muted">Loading quiz</p>
+  }
+</div>

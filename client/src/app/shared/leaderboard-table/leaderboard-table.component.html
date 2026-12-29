@@ -1,0 +1,37 @@
+@if (me(); as mine) {
+  <div class="mine">
+    <span>Your rank</span>
+    <strong class="qbit-mono">{{ mine.rank === null ? '-' : rankLabel(mine.rank) }}</strong>
+    <span class="of">of {{ totalPlayers() }}</span>
+    <strong class="qbit-mono points">{{ mine.score | number }} pts</strong>
+  </div>
+}
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Rank</th>
+      <th scope="col">Player</th>
+      @if (showCorrect()) {
+        <th scope="col" class="number">Correct</th>
+      }
+      <th scope="col" class="number">Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of rows(); track row.userId; let i = $index) {
+      <tr [class.first]="row.rank === 1" [class.me]="row.userId === me()?.userId" [style.animation-delay.ms]="i < 10 ? i * 45 : 450">
+        <td class="qbit-mono">{{ rankLabel(row.rank) }}</td>
+        <td class="player">{{ row.displayName }}</td>
+        @if (showCorrect()) {
+          <td class="qbit-mono number">{{ row.correctCount }}</td>
+        }
+        <td class="qbit-mono number">{{ row.score | number }}</td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="4" class="empty">Nobody has joined yet.</td>
+      </tr>
+    }
+  </tbody>
+</table>

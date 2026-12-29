@@ -1,0 +1,28 @@
+{
+  "name": "qbit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Qbit: real-time multiplayer quiz and coding arena",
+  "type": "module",
+  "engines": { "node": "26.15.1", "npm": "12.2.3" },
+  "packageManager": "npm@12.2.3",
+  "scripts": {
+    "up": "docker compose up --build -d",
+    "down": "docker compose down",
+    "seed": "docker compose exec api-1 node dist/scripts/seed-quiz.js",
+    "test:server": "npm --prefix server test",
+    "build:server": "npm --prefix server run build",
+    "build:client": "npm --prefix client run build",
+    "audit:components": "node scripts/audit-components.mjs",
+    "verify:cluster": "tsx scripts/verify-cluster.ts",
+    "bots": "tsx scripts/bot-swarm.ts",
+    "typecheck": "tsc -p scripts/tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "ioredis": "6.2.0",
+    "socket.io-client": "4.8.4",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3"
+  }
+}

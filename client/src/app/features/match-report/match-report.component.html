@@ -1,0 +1,29 @@
+<div class="qbit-page">
+  @if (report(); as match) {
+    <header>
+      <h1>{{ match.title }}</h1>
+      <p class="qbit-muted">
+        Room <span class="qbit-mono">{{ match.roomCode }}</span>, {{ match.totalPlayers }}
+        {{ match.totalPlayers === 1 ? 'player' : 'players' }}, finished {{ match.finishedAt | date: 'medium' }}
+      </p>
+    </header>
+
+    <section class="qbit-card">
+      <h2>Final standings</h2>
+      <app-leaderboard-table [rows]="match.leaderboard" [totalPlayers]="match.totalPlayers" />
+    </section>
+
+    @for (question of match.questionStats; track question.questionId) {
+      <section class="qbit-card">
+        <h2>{{ question.qIndex + 1 }}. {{ question.prompt }}</h2>
+        <app-option-distribution-chart [counts]="question.optionCounts" [correctOptionId]="question.correctOptionId" />
+        <p class="qbit-muted">{{ question.totalAnswered }} of {{ match.totalPlayers }} players answered</p>
+      </section>
+    }
+  } @else if (error()) {
+    <p class="qbit-error" role="alert">{{ error() }}</p>
+  } @else {
+    <p class="qbit-muted">Loading the match report</p>
+  }
+  <a routerLink="/history">Back to past quizzes</a>
+</div>

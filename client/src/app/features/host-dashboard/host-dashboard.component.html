@@ -1,0 +1,134 @@
+<div class="qbit-page">
+  @if (store.failure(); as failure) {
+    <div class="qbit-card panel center">
+      <h1>{{ failure.message }}</h1>
+      <a class="qbit-btn-primary" routerLink="/quizzes">Back to my quizzes</a>
+    </div>
+  } @else if (room(); as r) {
+    <header [class.lobby]="r.phase === 'LOBBY'">
+      <div>
+        <h1>{{ r.title }}</h1>
+        <p class="qbit-muted">
+          @if (r.qIndex >= 0) {
+            Question {{ r.qIndex + 1 }} of {{ r.totalQuestions }}
+          } @else {
+            {{ r.totalQuestions }} {{ r.totalQuestions === 1 ? 'question' : 'questions' }}
+          }
+        </p>
+      </div>
+      <div class="meta">
+        <span class="qbit-room-code">{{ r.roomCode }}</span>
+        <span class="node" [class.online]="store.status() === 'online'" role="status">
+          {{ store.status() === 'online' ? 'Live on ' + (store.instanceId() ?? '') : 'Reconnecting' }}
+        </span>
+      </div>
+    </header>
+
+    @if (store.notice()) {
+      <p class="qbit-error" role="alert">{{ store.notice() }}</p>
+    }
+
+    @switch (r.phase) {
+      @case ('LOBBY') {
+        <section class="qbit-card panel center">
+          <p>Join with this code</p>
+          <p class="big-code">{{ r.roomCode }}</p>
+          <button type="button" class="qbit-btn-secondary" (click)="copyLink()">
+            {{ copied() ? 'Link copied' : 'Copy invite link' }}
+          </button>
+        </section>
+        <section class="qbit-card panel">
+          <h2>{{ r.onlinePlayers }} {{ r.onlinePlayers === 1 ? 'player' : 'players' }} ready</h2>
+          <ul class="roster">
+            @for (player of r.host?.roster; track player.userId) {
+              <li [class.away]="!player.connected">
+                {{ player.displayName }}
+                @if (!player.connected) {
+                  <span class="qbit-muted">away</span>
+                }
+              </li>
+            } @empty {
+              <li class="none">Players appear here as they join.</li>
+            }
+          </ul>
+        </section>
+        <footer>
+          <button type="button" class="qbit-btn-primary" [disabled]="busy() || r.onlinePlayers === 0" (click)="act('host:start_question')">Start first question</button>
+        </footer>
+      }
+
+      @case ('ACTIVE') {
+        <section class="qbit-card panel">
+          <app-countdown-bar [deadline]="store.deadline()" [durationMs]="r.durationMs" />
+          @if (r.question; as q) {
+            <h2 class="prompt">{{ q.prompt }}</h2>
+            <div class="question" [class.split]="q.codeSnippet">
+              @if (q.codeSnippet) {
+                <app-code-snippet-block [code]="q.codeSnippet" [language]="q.codeLanguage" />
+              }
+              <ul class="options">
+                @for (option of q.options; track option.id) {
+                  <li><span class="qbit-mono">{{ option.id }}</span><span>{{ option.text }}</span></li>
+                }
+              </ul>
+            </div>
+          }
+        </section>
+        <footer>
+          <p class="answered">
+            <strong class="qbit-mono">{{ r.host?.progress?.totalAnswered ?? 0 }}</strong>
+            answered, {{ r.onlinePlayers }} connected
+          </p>
+          <button type="button" class="qbit-btn-danger" [disabled]="busy()" (click)="act('host:lock_question')">Lock early</button>
+        </footer>
+      }
+
+      @case ('LOCKED') {
+        <section class="qbit-card panel">
+          <h2 class="prompt">{{ r.question?.prompt }}</h2>
+          @if (r.lock; as lock) {
+            <app-option-distribution-chart [counts]="lock.optionCounts" [correctOptionId]="lock.correctOptionId" [options]="r.question?.options ?? []" />
+            <p class="qbit-muted">{{ lock.totalAnswered }} of {{ r.totalPlayers }} players answered</p>
+          }
+        </section>
+        <footer>
+          <button type="button" class="qbit-btn-primary" [disabled]="busy()" (click)="act('host:show_leaderboard')">Show leaderboard</button>
+        </footer>
+      }
+
+      @default {
+        @if (r.board; as board) {
+          <section class="qbit-card panel">
+            <h2>{{ r.phase === 'FINISHED' ? 'Final standings' : 'Leaderboard' }}</h2>
+            <div class="standings">
+              <ol class="podium" aria-label="Top three">
+                @for (row of podium(); track row.userId) {
+                  <li [class]="'place-' + row.rank">
+                    <span class="name">{{ row.displayName }}</span>
+                    <span class="step qbit-mono">{{ row.rank }}</span>
+                  </li>
+                }
+              </ol>
+              <app-leaderboard-table [rows]="board.top" [totalPlayers]="board.totalPlayers" />
+            </div>
+          </section>
+        }
+        <footer>
+          @if (r.phase === 'FINISHED') {
+            <a class="qbit-btn-secondary" routerLink="/quizzes">My quizzes</a>
+            @if (r.qIndex >= 0) {
+              <a class="qbit-btn-primary" [routerLink]="['/matches', r.roomCode]">Match report</a>
+            }
+          } @else {
+            <button type="button" [class]="isLast() ? 'qbit-btn-primary' : 'qbit-btn-secondary'" [disabled]="busy()" (click)="act('host:finish')">Finish and archive</button>
+            @if (!isLast()) {
+              <button type="button" class="qbit-btn-primary" [disabled]="busy()" (click)="act('host:start_question')">Next question</button>
+            }
+          }
+        </footer>
+      }
+    }
+  } @else {
+    <p class="qbit-muted">Connecting to the room</p>
+  }
+</div>

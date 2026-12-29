@@ -1,0 +1,51 @@
+<div class="qbit-page">
+  <header>
+    <h1>My quizzes</h1>
+    <a class="qbit-btn-primary" routerLink="/quizzes/new">New quiz</a>
+  </header>
+
+  @if (user()?.emailVerified === false) {
+    <section class="qbit-card confirm" role="status">
+      <p>
+        <strong>Confirm your email to host live.</strong>
+        We sent a link to {{ user()?.email }}. You can build quizzes in the meantime.
+        <a routerLink="/account">Wrong address?</a>
+      </p>
+      <button type="button" class="qbit-btn-secondary" [disabled]="resent()" (click)="resend()">
+        {{ resent() ? 'Sent again' : 'Send it again' }}
+      </button>
+    </section>
+  }
+
+  @if (error()) {
+    <p class="qbit-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (quizzes(); as list) {
+    <ul>
+      @for (quiz of list; track quiz.id) {
+        <li class="qbit-card">
+          <div class="info">
+            <h2>{{ quiz.title }}</h2>
+            <p class="qbit-muted">
+              {{ quiz.category }}, {{ quiz.questionCount }}
+              {{ quiz.questionCount === 1 ? 'question' : 'questions' }}, edited
+              {{ quiz.updatedAt | date: 'mediumDate' }}
+            </p>
+          </div>
+          <div class="actions">
+            <button type="button" class="qbit-btn-primary" (click)="host(quiz.id)">Host live</button>
+            <a class="qbit-btn-secondary" [routerLink]="['/quizzes', quiz.id]">Edit</a>
+            <button type="button" class="qbit-btn-danger" (click)="remove(quiz.id)">
+              {{ confirming() === quiz.id ? 'Confirm delete' : 'Delete' }}
+            </button>
+          </div>
+        </li>
+      } @empty {
+        <li class="qbit-card empty">You have no quizzes yet. Create one to host a live room.</li>
+      }
+    </ul>
+  } @else if (!error()) {
+    <p class="qbit-muted">Loading quizzes</p>
+  }
+</div>

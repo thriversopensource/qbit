@@ -1,0 +1,4 @@
+import { pino } from 'pino';
+import { env } from '../configs/env.js';
+
+export const logger = pino({ level: env.LOG_LEVEL, base: { instanceId: env.INSTANCE_ID } });

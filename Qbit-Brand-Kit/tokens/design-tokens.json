@@ -1,0 +1,138 @@
+{
+  "$schema": "https://design-tokens.org/schema/1.0",
+  "brand": {
+    "name": "Qbit",
+    "tagline": "Real-Time Multiplayer Quiz & Coding Arena",
+    "version": "1.0.0"
+  },
+  "color": {
+    "brand": {
+      "obsidian": {
+        "value": "#0D1117",
+        "role": "Primary dark canvas & light-mode logo mark"
+      },
+      "charcoal": {
+        "value": "#161B22",
+        "role": "Elevated surface, cards, panels"
+      },
+      "graphite": {
+        "value": "#21262D",
+        "role": "Interactive surface, inputs, secondary buttons"
+      },
+      "emerald": {
+        "value": "#10B981",
+        "role": "Primary brand accent, active timers, primary CTA"
+      },
+      "mint": {
+        "value": "#34D399",
+        "role": "Hover highlights, active streak glow, top rank"
+      },
+      "emeraldDeep": {
+        "value": "#059669",
+        "role": "Pressed states & high-contrast light-mode accent"
+      }
+    },
+    "neutral": {
+      "white": {
+        "value": "#F8FAFC",
+        "role": "Primary dark-mode text & light canvas"
+      },
+      "silver": {
+        "value": "#CBD5E1",
+        "role": "Secondary body text on dark"
+      },
+      "muted": {
+        "value": "#8B949E",
+        "role": "Captions, labels, inactive icons"
+      },
+      "borderDark": {
+        "value": "#30363D",
+        "role": "1px structural card & input dividers (dark)"
+      },
+      "borderLight": {
+        "value": "#E2E8F0",
+        "role": "1px structural dividers (light)"
+      }
+    },
+    "semantic": {
+      "correct": {
+        "value": "#10B981",
+        "role": "Correct answer & verified lock"
+      },
+      "warning": {
+        "value": "#F59E0B",
+        "role": "Countdown < 5s warning & streak alerts"
+      },
+      "danger": {
+        "value": "#EF4444",
+        "role": "Wrong answer, round locked, disconnect alert"
+      },
+      "info": {
+        "value": "#38BDF8",
+        "role": "Live WebSocket sync & spectator indicator"
+      }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "display": "'Space Grotesk', system-ui, -apple-system, sans-serif",
+      "sans": "'Inter', system-ui, -apple-system, sans-serif",
+      "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace"
+    },
+    "scale": {
+      "display": {
+        "size": "3rem",
+        "lineHeight": "1.1",
+        "weight": 700,
+        "tracking": "-0.03em"
+      },
+      "h1": {
+        "size": "2.25rem",
+        "lineHeight": "1.15",
+        "weight": 700,
+        "tracking": "-0.025em"
+      },
+      "h2": {
+        "size": "1.5rem",
+        "lineHeight": "1.25",
+        "weight": 600,
+        "tracking": "-0.02em"
+      },
+      "h3": {
+        "size": "1.125rem",
+        "lineHeight": "1.35",
+        "weight": 600,
+        "tracking": "-0.01em"
+      },
+      "body": {
+        "size": "1rem",
+        "lineHeight": "1.6",
+        "weight": 400,
+        "tracking": "0em"
+      },
+      "code": {
+        "size": "0.875rem",
+        "lineHeight": "1.6",
+        "weight": 500,
+        "tracking": "0em"
+      },
+      "label": {
+        "size": "0.75rem",
+        "lineHeight": "1.2",
+        "weight": 600,
+        "tracking": "0.06em"
+      }
+    }
+  },
+  "radius": {
+    "sm": "6px",
+    "md": "10px",
+    "lg": "16px",
+    "xl": "22px",
+    "full": "9999px"
+  },
+  "shadow": {
+    "card": "0 8px 24px rgba(0, 0, 0, 0.35)",
+    "emeraldGlow": "0 0 24px rgba(16, 185, 129, 0.25)"
+  }
+}

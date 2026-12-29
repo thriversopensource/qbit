@@ -1,0 +1,33 @@
+<app-hex-field />
+
+<div class="hero">
+  <section class="intro">
+    <h1>Real-Time Multiplayer Quiz &amp; Coding Arena</h1>
+    <p>Enter the room code from your host. Everyone gets the question at the same moment, and faster correct answers score more.</p>
+    <a class="qbit-btn-secondary" routerLink="/quizzes">Host a quiz</a>
+  </section>
+
+  <form class="qbit-card" [formGroup]="form" (ngSubmit)="join()">
+    <label class="qbit-field">
+      Room code
+      <span class="code" #codeCells>
+        @for (slot of slots; track slot) {
+          <svg viewBox="0 0 52 60" aria-hidden="true" [class.filled]="slot < code().length" [class.next]="slot === code().length">
+            <polygon class="cell" points="26,1 51,15.5 51,44.5 26,59 1,44.5 1,15.5" />
+            <polygon class="facet" points="26,1 51,15.5 26,30" />
+            <polygon class="facet dim" points="1,15.5 26,30 1,44.5" />
+          </svg>
+        }
+        <input formControlName="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="QZ4822" (input)="onCodeInput()" />
+      </span>
+    </label>
+    <label class="qbit-field">
+      Display name
+      <input class="qbit-input" formControlName="displayName" maxlength="24" autocomplete="nickname" />
+    </label>
+    @if (error()) {
+      <p class="qbit-error" role="alert">{{ error() }}</p>
+    }
+    <button class="qbit-btn-primary" type="submit" [disabled]="form.invalid || busy()">Join room</button>
+  </form>
+</div>

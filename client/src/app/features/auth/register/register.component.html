@@ -1,0 +1,23 @@
+<section class="qbit-card">
+  <h1>Create a host account</h1>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label class="qbit-field">
+      Display name
+      <input class="qbit-input" formControlName="displayName" autocomplete="nickname" maxlength="24" />
+    </label>
+    <label class="qbit-field">
+      Email
+      <input class="qbit-input" type="email" formControlName="email" autocomplete="email" />
+    </label>
+    <label class="qbit-field">
+      Password
+      <input class="qbit-input" type="password" formControlName="password" autocomplete="new-password" />
+    </label>
+    <app-password-rules [password]="form.controls.password.value" />
+    @if (error()) {
+      <p class="qbit-error" role="alert">{{ error() }}</p>
+    }
+    <button class="qbit-btn-primary" type="submit" [disabled]="form.invalid || busy()">Create account</button>
+  </form>
+  <p class="qbit-muted">Already have one? <a routerLink="/login">Sign in</a></p>
+</section>

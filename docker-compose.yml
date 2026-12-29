@@ -1,0 +1,117 @@
+name: qbit
+
+x-server: &server
+  build: ./server
+  image: qbit-server
+  env_file: ./.env
+  restart: unless-stopped
+  depends_on:
+    mongodb: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+# Point MONGODB_URI / REDIS_URL in .env at managed services to use those instead of the
+# local containers. When unset, the local containers are used.
+x-server-env: &server-env
+  NODE_ENV: production
+  MONGODB_URI: ${MONGODB_URI:-mongodb://mongodb:27017}
+  REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+  # Without an SMTP_HOST in .env, emails stay on this machine in the mailpit container.
+  SMTP_HOST: ${SMTP_HOST:-mailpit}
+  SMTP_PORT: ${SMTP_PORT:-1025}
+  APP_URL: ${APP_URL:-http://localhost:${NGINX_PORT:-8080}}
+
+x-api-healthcheck: &api-healthcheck
+  test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/api/health"]
+  interval: 5s
+  timeout: 3s
+  retries: 12
+  start_period: 10s
+
+services:
+  mongodb:
+    image: mongo:8
+    restart: unless-stopped
+    volumes: ["mongo-data:/data/db"]
+    ports: ["127.0.0.1:${MONGO_HOST_PORT:-27018}:27017"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--norc", "--eval", "db.adminCommand('ping').ok"]
+      # mongosh is a whole Node process: probe often only while starting up.
+      start_period: 90s
+      start_interval: 3s
+      interval: 30s
+      timeout: 20s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # BullMQ requires noeviction: an evicted job key is a round that never locks.
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes: ["redis-data:/data"]
+    ports: ["127.0.0.1:${REDIS_HOST_PORT:-6379}:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # Catches emails during development: open http://localhost:8025 to read them.
+  mailpit:
+    image: axllent/mailpit:v1.31.5
+    restart: unless-stopped
+    ports: ["127.0.0.1:${MAILPIT_PORT:-8025}:8025"]
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
+  api-1:
+    <<: *server
+    environment: { <<: *server-env, INSTANCE_ID: api-1 }
+    healthcheck: *api-healthcheck
+
+  api-2:
+    <<: *server
+    environment: { <<: *server-env, INSTANCE_ID: api-2 }
+    healthcheck: *api-healthcheck
+
+  worker:
+    <<: *server
+    command: ["node", "dist/worker.js"]
+    environment: { <<: *server-env, INSTANCE_ID: worker }
+    healthcheck:
+      test: ["CMD-SHELL", "test $$(( $$(date +%s) - $$(cat /tmp/worker-heartbeat) )) -lt 45"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 10s
+
+  client:
+    build: ./client
+    image: qbit-client
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    volumes: ["./nginx/nginx.conf:/etc/nginx/nginx.conf:ro"]
+    ports: ["${NGINX_PORT:-8080}:80"]
+    depends_on:
+      api-1: { condition: service_healthy }
+      api-2: { condition: service_healthy }
+      client: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/nginx-health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  mongo-data:
+  redis-data:

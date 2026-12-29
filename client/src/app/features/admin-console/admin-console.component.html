@@ -1,0 +1,44 @@
+<div class="qbit-page">
+  <h1>Admin console</h1>
+
+  <section class="qbit-card">
+    <div>
+      <h2>Quiz categories</h2>
+      <p class="qbit-muted">Hosts choose from this list when they build a quiz. Changes apply right away.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="add()">
+      <label class="qbit-field">
+        New category
+        <input class="qbit-input" formControlName="name" maxlength="40" autocomplete="off" />
+      </label>
+      <button type="submit" class="qbit-btn-primary" [disabled]="form.invalid || busy()">Add category</button>
+    </form>
+
+    @if (error()) {
+      <p class="qbit-error" role="alert">{{ error() }}</p>
+    }
+
+    @if (categories(); as list) {
+      <ul>
+        @for (category of list; track category.id) {
+          <li>
+            <span class="name">{{ category.name }}</span>
+            <button
+              type="button"
+              class="qbit-btn-danger"
+              [disabled]="busy() || list.length === 1"
+              [attr.aria-label]="(confirming() === category.id ? 'Confirm removing ' : 'Remove ') + category.name"
+              (click)="remove(category.id)"
+            >
+              {{ confirming() === category.id ? 'Confirm remove' : 'Remove' }}
+            </button>
+          </li>
+        }
+      </ul>
+      <p class="qbit-muted note">Quizzes that already use a category keep it after you remove it.</p>
+    } @else if (!error()) {
+      <p class="qbit-muted">Loading categories</p>
+    }
+  </section>
+</div>

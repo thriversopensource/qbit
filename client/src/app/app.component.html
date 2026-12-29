@@ -1,0 +1,23 @@
+<app-navbar />
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="shell-footer">
+  @let status = health();
+  <span class="health" [class.online]="status.state === 'online'" [class.offline]="status.state === 'offline'" role="status">
+    <span class="dot" aria-hidden="true"></span>
+    @switch (status.state) {
+      @case ('online') {
+        <span>API online on <span class="qbit-mono">{{ status.instanceId }}</span></span>
+      }
+      @case ('offline') {
+        <span>API offline</span>
+      }
+      @default {
+        <span>Checking API</span>
+      }
+    }
+  </span>
+</footer>

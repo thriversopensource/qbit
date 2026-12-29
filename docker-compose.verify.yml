@@ -1,0 +1,7 @@
+# Publishes each API node on loopback so scripts/verify-cluster.ts can reach them separately:
+#   docker compose -f docker-compose.yml -f docker-compose.verify.yml up -d --wait
+services:
+  api-1:
+    ports: ["127.0.0.1:4001:4000"]
+  api-2:
+    ports: ["127.0.0.1:4002:4000"]

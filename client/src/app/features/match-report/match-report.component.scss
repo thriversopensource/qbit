@@ -1,0 +1,32 @@
+.qbit-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+}
+
+h1,
+h2 {
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+@media (max-width: 40rem) {
+  h1 {
+    margin-bottom: 0.4rem;
+    font-size: 1.5rem;
+  }
+
+  header p {
+    font-size: 0.9rem;
+  }
+}

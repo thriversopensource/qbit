@@ -1,0 +1,20 @@
+<ul aria-label="Answers by option">
+  @for (bar of bars(); track bar.id) {
+    <li [class.correct]="bar.correct">
+      <div class="label">
+        <span class="qbit-mono id">{{ bar.id }}</span>
+        <span class="text">{{ bar.text }}</span>
+        @if (bar.correct) {
+          <span class="tag">✓ Correct</span>
+        }
+        @if (bar.chosen) {
+          <span class="tag plain">Your answer</span>
+        }
+        <span class="qbit-mono value">{{ bar.count }} ({{ bar.percent }}%)</span>
+      </div>
+      <div class="baseline" aria-hidden="true">
+        <div class="bar" [style.width.%]="bar.width"></div>
+      </div>
+    </li>
+  }
+</ul>

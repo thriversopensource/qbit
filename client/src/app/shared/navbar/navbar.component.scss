@@ -1,0 +1,192 @@
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem var(--page-gutter);
+  border-bottom: 1px solid var(--qbit-border);
+}
+
+.brand {
+  flex: none;
+
+  img {
+    display: block;
+    width: auto;
+    height: 2.5rem;
+  }
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+a {
+  color: var(--qbit-text-secondary);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover,
+  &.active {
+    color: var(--qbit-accent-hover);
+  }
+}
+
+.name {
+  max-width: 12rem;
+  overflow: hidden;
+  color: var(--qbit-text-muted);
+  text-overflow: ellipsis;
+}
+
+.profile {
+  position: relative;
+  flex: none;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--qbit-border);
+  border-radius: 50%;
+  background: var(--qbit-surface-elevated);
+  color: var(--qbit-text-primary);
+  cursor: pointer;
+  transition: border-color 150ms ease;
+
+  &:hover {
+    border-color: var(--qbit-text-muted);
+  }
+
+  &[aria-expanded='true'] {
+    border-color: var(--qbit-accent);
+    color: var(--qbit-accent-hover);
+  }
+
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 1.75;
+  }
+}
+
+// Above the match timer and the sticky footers.
+.menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 10;
+  display: grid;
+  width: min(16rem, calc(100vw - 2 * var(--page-gutter)));
+  padding: 0.5rem;
+  border: 1px solid var(--qbit-border);
+  border-radius: var(--qbit-radius-lg);
+  background: var(--qbit-surface-elevated);
+  animation: open 140ms ease-out;
+
+  p {
+    padding: 0.6rem 0.75rem 0.75rem;
+    color: var(--qbit-text-primary);
+    font-family: var(--qbit-font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  a,
+  button {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-radius: var(--qbit-radius-md);
+    background: none;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--qbit-border);
+    }
+  }
+
+  button {
+    color: var(--qbit-text-muted);
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+}
+
+// One quiet row on phones, still 44px tall to tap.
+@media (max-width: 40rem) {
+  nav {
+    padding-block: 0.3rem;
+  }
+
+  .brand img {
+    height: 1.9rem;
+  }
+
+  .links {
+    font-size: 0.95rem;
+
+    > a,
+    .leave {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
+
+    .leave {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--qbit-text-muted);
+    }
+  }
+
+  .avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+
+    // The circle is 40px, the area that reacts to a tap is 48px.
+    &::after {
+      position: absolute;
+      inset: -0.25rem;
+      content: '';
+    }
+  }
+
+  .menu {
+    font-size: 1rem;
+  }
+}
+
+// Phones held sideways have little height to spare.
+@media (max-height: 30rem) and (orientation: landscape) {
+  nav {
+    padding-block: 0.25rem;
+  }
+
+  .brand img {
+    height: 1.75rem;
+  }
+}

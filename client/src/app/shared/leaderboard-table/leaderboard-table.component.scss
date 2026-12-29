@@ -1,0 +1,115 @@
+.mine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--qbit-border);
+  border-radius: var(--qbit-radius-md);
+  background: var(--qbit-surface-elevated);
+
+  strong {
+    color: var(--qbit-text-primary);
+    font-size: 1.35rem;
+  }
+}
+
+.of {
+  color: var(--qbit-text-muted);
+}
+
+.points {
+  margin-left: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 0.4rem 0.8rem;
+  color: var(--qbit-text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+td {
+  padding: 0.7rem 0.8rem;
+  border-top: 1px solid var(--qbit-border);
+  color: var(--qbit-text-primary);
+}
+
+.number {
+  text-align: right;
+}
+
+.player {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+tbody tr {
+  animation: rise 320ms ease-out backwards;
+}
+
+.first {
+  background: var(--qbit-accent-soft);
+
+  td:first-child {
+    color: var(--qbit-accent-hover);
+    font-weight: 700;
+  }
+}
+
+.me .player {
+  font-weight: 700;
+
+  &::after {
+    content: ' (you)';
+    color: var(--qbit-text-muted);
+    font-weight: 400;
+  }
+}
+
+.empty {
+  color: var(--qbit-text-muted);
+  text-align: center;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (max-width: 30rem) {
+  th,
+  td {
+    padding-inline: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  td {
+    padding-block: 0.8rem;
+  }
+
+  .mine strong {
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
+
+  // Finding yourself in the list should not take reading every name.
+  .me:not(.first) {
+    background: var(--qbit-surface-elevated);
+  }
+}
+
+@media (max-width: 24rem) {
+  .mine strong {
+    font-size: 1.2rem;
+  }
+}

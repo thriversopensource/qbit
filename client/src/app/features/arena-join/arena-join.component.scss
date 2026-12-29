@@ -1,0 +1,172 @@
+:host {
+  position: relative;
+  display: grid;
+  flex: 1;
+  align-items: center;
+  isolation: isolate;
+  // The soft emerald light of the brand banners, kept behind the card.
+  background: radial-gradient(60rem 34rem at 72% 45%, rgba(16, 185, 129, 0.1), transparent 70%);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 4rem);
+  width: min(67.5rem, 100%);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 6vh, 4rem) var(--page-gutter);
+}
+
+.intro {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  font-size: 1.1rem;
+
+  > * {
+    animation: arrive 500ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+
+  > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+}
+
+h1 {
+  font-size: clamp(1.9rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+form {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 5vw, 2rem);
+  animation: arrive 500ms 100ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+// Six cells for six characters. One real input lies over them, spaced so each character lands in
+// its own cell, which keeps typing, pasting, the caret and autofill native.
+.code {
+  --cell: calc(100cqw / 6);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  container-type: inline-size;
+  // Not `hidden`, which the browser would still scroll sideways to follow the caret.
+  overflow: clip;
+  border-radius: var(--qbit-radius-md);
+  cursor: text;
+
+  svg {
+    display: block;
+    width: 100%;
+    padding: 0.15rem;
+  }
+
+  input {
+    position: absolute;
+    inset: 0 auto 0 0;
+    // One cell wider than the box, so the spacing after the last character never scrolls it.
+    width: calc(100cqw + var(--cell));
+    padding: 0 0 0 calc((var(--cell) - 1ch) / 2);
+    border: 0;
+    outline: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--qbit-accent-hover);
+    font-family: var(--qbit-font-mono);
+    font-size: clamp(1.35rem, 7cqw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: calc(var(--cell) - 1ch);
+    text-transform: uppercase;
+
+    &::placeholder {
+      color: var(--qbit-text-muted);
+      opacity: 0.45;
+    }
+  }
+}
+
+.cell {
+  fill: var(--qbit-bg);
+  stroke: var(--qbit-border);
+  transition: fill 200ms ease, stroke 200ms ease;
+}
+
+.facet {
+  fill: var(--qbit-accent);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.code:hover .cell {
+  stroke: var(--qbit-text-muted);
+}
+
+.code:focus-within .next .cell {
+  stroke: var(--qbit-accent);
+  stroke-width: 2;
+}
+
+.code .filled {
+  animation: land 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  .cell {
+    fill: var(--qbit-accent-soft);
+    stroke: var(--qbit-accent);
+  }
+
+  .facet {
+    opacity: 0.2;
+  }
+
+  .dim {
+    opacity: 0.09;
+  }
+}
+
+.qbit-input {
+  transition: border-color 150ms ease;
+
+  &:hover {
+    border-color: var(--qbit-text-muted);
+  }
+}
+
+.qbit-btn-primary {
+  transition: background-color 250ms ease, color 250ms ease, box-shadow 150ms ease, transform 120ms ease;
+
+  &:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+}
+
+// Stacked on a phone, the form comes first: players arrive with a code in hand.
+@media (max-width: 44rem) {
+  form {
+    order: -1;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes land {
+  from {
+    transform: scale(0.86);
+  }
+}

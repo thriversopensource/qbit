@@ -1,0 +1,47 @@
+// ==========================================================================
+// Qbit — Angular SCSS Design Variables & Mixins
+// Import via @use 'styles/angular-variables' as qbit;
+// ==========================================================================
+
+$bg-obsidian: #0D1117;
+$surface-charcoal: #161B22;
+$surface-graphite: #21262D;
+$border-subtle: #30363D;
+
+$emerald-primary: #10B981;
+$emerald-mint: #34D399;
+$emerald-deep: #059669;
+
+$text-primary: #F8FAFC;
+$text-secondary: #CBD5E1;
+$text-muted: #8B949E;
+
+$state-correct: #10B981;
+$state-warning: #F59E0B;
+$state-danger: #EF4444;
+$state-info: #38BDF8;
+
+$font-display: 'Space Grotesk', system-ui, sans-serif;
+$font-sans: 'Inter', system-ui, sans-serif;
+$font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+@mixin arena-card($padding: 1.25rem) {
+  background: $surface-charcoal;
+  border: 1px solid $border-subtle;
+  border-radius: 16px;
+  padding: $padding;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+@mixin timer-track($height: 8px) {
+  width: 100%;
+  height: $height;
+  background: $surface-graphite;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+@mixin emerald-focus-ring {
+  outline: none;
+  box-shadow: 0 0 0 2px $bg-obsidian, 0 0 0 4px $emerald-primary;
+}

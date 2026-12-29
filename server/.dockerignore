@@ -1,0 +1,13 @@
+.env
+.env.*
+*.env
+**/.env
+**/*.env
+.git
+**/node_modules
+**/dist
+**/.angular
+**/coverage
+**/*.log
+Qbit-Brand-Kit
+*.pdf

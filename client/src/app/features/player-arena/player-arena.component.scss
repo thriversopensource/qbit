@@ -1,0 +1,352 @@
+.arena,
+.question,
+.ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.arena {
+  width: min(51.25rem, 100%);
+
+  &.wide {
+    width: min(75rem, 100%);
+  }
+}
+
+// The time left stays in view while a long question scrolls.
+.timer {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 0.5rem;
+  background: var(--qbit-bg);
+}
+
+// Fills the empty half of a phone screen while players wait. Larger screens do without it.
+app-hex-field {
+  display: none;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.score {
+  margin-left: auto;
+  color: var(--qbit-text-primary);
+  font-weight: 700;
+}
+
+.offline {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--qbit-warning);
+  border-radius: var(--qbit-radius-md);
+  color: var(--qbit-warning);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+}
+
+.center {
+  justify-items: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(1.4rem, 6vw, 1.75rem);
+  overflow-wrap: anywhere;
+}
+
+.prompt {
+  font-size: clamp(1.15rem, 4.5vw, 1.5rem);
+}
+
+.buzzer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+
+  button {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-height: 7rem;
+    padding: 1rem;
+    border: 1px solid var(--qbit-border);
+    border-bottom-width: 4px;
+    border-radius: var(--qbit-radius-lg);
+    background: var(--qbit-surface-elevated);
+    color: var(--qbit-text-primary);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-align: left;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      transform 90ms ease,
+      border-color 120ms ease;
+
+    // Touch screens keep :hover after a tap, which would look like a choice on the next question.
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        border-color: var(--qbit-accent);
+      }
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    &.chosen {
+      border-color: var(--qbit-accent);
+      background: var(--qbit-accent-soft);
+      opacity: 1;
+      transform: translateY(3px);
+    }
+  }
+}
+
+.letter {
+  color: var(--qbit-accent-hover);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.hint {
+  min-height: 1.6em;
+  color: var(--qbit-text-muted);
+  text-align: center;
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--qbit-border);
+  border-radius: var(--qbit-radius-lg);
+  background: var(--qbit-surface);
+}
+
+.right {
+  border-color: var(--qbit-correct);
+  background: var(--qbit-accent-soft);
+}
+
+.wrong {
+  border-color: var(--qbit-danger);
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.points {
+  color: var(--qbit-accent-hover);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.again {
+  justify-self: center;
+}
+
+@media (min-width: 60rem) {
+  .wide .question {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 40rem) {
+  .arena,
+  .question,
+  .ask {
+    gap: 0.9rem;
+  }
+
+  .buzzer {
+    gap: 0.6rem;
+
+    button {
+      min-height: 5.5rem;
+      padding: 0.75rem;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+  }
+}
+
+// Phones held upright: each phase fills the screen, with whatever can be tapped near the thumb.
+@media (max-width: 40rem) and (orientation: portrait) {
+  :host,
+  .arena {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  :host {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .arena {
+    padding-block: 0.75rem max(1rem, env(safe-area-inset-bottom));
+  }
+
+  app-hex-field {
+    display: block;
+    z-index: -1;
+  }
+
+  .lobby {
+    margin-block: auto;
+    padding-block: 2.5rem;
+
+    h1 {
+      font-size: 2rem;
+    }
+  }
+
+  .question {
+    flex: 1;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .prompt {
+    font-size: clamp(1.25rem, 5.5vw, 1.5rem);
+    line-height: 1.3;
+  }
+
+  .buzzer {
+    grid-auto-rows: 1fr;
+    align-self: end;
+    height: 100%;
+    max-height: 24rem;
+
+    button {
+      padding: 0.9rem;
+      font-size: clamp(1rem, 4.6vw, 1.2rem);
+    }
+  }
+
+  .letter {
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
+
+  // The result is the moment of the round, so it takes the space that is left.
+  .banner {
+    display: grid;
+    flex: 1;
+    min-height: 9rem;
+    max-height: 18rem;
+    place-content: center;
+    justify-items: center;
+    gap: 0.25rem;
+    text-align: center;
+    animation: result 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    h1 {
+      font-size: 2rem;
+    }
+  }
+
+  .missed {
+    max-height: 10rem;
+  }
+
+  .points {
+    font-size: 3.25rem;
+    line-height: 1.1;
+  }
+
+  .panel h2 {
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+
+  .again {
+    justify-self: stretch;
+    margin-top: auto;
+  }
+}
+
+@keyframes result {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+// Phones held sideways: question on the left, buzzer on the right, both without scrolling far.
+@media (max-height: 30rem) and (orientation: landscape) {
+  .arena,
+  .arena.wide {
+    gap: 0.6rem;
+    width: 100%;
+    padding-block: 0.5rem 1rem;
+  }
+
+  .question {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 0.9rem;
+  }
+
+  .buzzer {
+    gap: 0.5rem;
+
+    button {
+      min-height: 4.25rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+  }
+
+  .letter {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  header {
+    gap: 0.6rem;
+    font-size: 0.875rem;
+  }
+}
+
+// Short phones: all four answers fit under a short snippet.
+@media (max-width: 40rem) and (max-height: 42rem) and (orientation: portrait) {
+  .arena,
+  .question,
+  .ask {
+    gap: 0.6rem;
+  }
+
+  .timer {
+    padding-block: 0.25rem;
+  }
+
+  .buzzer button {
+    gap: 0.1rem;
+    min-height: 4.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .letter {
+    font-size: 1.2rem;
+  }
+}

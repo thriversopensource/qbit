@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Qbit Design System — CSS Custom Properties (Dark Default + Light Theme)
+   Drop into Angular src/styles.css
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+
+  /* Core Surfaces */
+  --qbit-bg: #0D1117;
+  --qbit-surface: #161B22;
+  --qbit-surface-elevated: #21262D;
+  --qbit-border: #30363D;
+
+  /* Brand Emerald */
+  --qbit-accent: #10B981;
+  --qbit-accent-hover: #34D399;
+  --qbit-accent-active: #059669;
+  --qbit-accent-soft: rgba(16, 185, 129, 0.14);
+
+  /* Typography Colors */
+  --qbit-text-primary: #F8FAFC;
+  --qbit-text-secondary: #CBD5E1;
+  --qbit-text-muted: #8B949E;
+
+  /* Contest Semantics */
+  --qbit-correct: #10B981;
+  --qbit-warning: #F59E0B;
+  --qbit-danger: #EF4444;
+  --qbit-info: #38BDF8;
+
+  /* Font Stacks */
+  --qbit-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --qbit-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --qbit-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Elevation */
+  --qbit-radius-sm: 6px;
+  --qbit-radius-md: 10px;
+  --qbit-radius-lg: 16px;
+  --qbit-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --qbit-shadow-glow: 0 0 24px rgba(16, 185, 129, 0.25);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --qbit-bg: #F8FAFC;
+  --qbit-surface: #FFFFFF;
+  --qbit-surface-elevated: #F1F5F9;
+  --qbit-border: #E2E8F0;
+  --qbit-accent: #059669;
+  --qbit-accent-hover: #10B981;
+  --qbit-accent-active: #047857;
+  --qbit-accent-soft: rgba(5, 150, 105, 0.10);
+  --qbit-text-primary: #0D1117;
+  --qbit-text-secondary: #334155;
+  --qbit-text-muted: #64748B;
+  --qbit-shadow-card: 0 4px 16px rgba(13, 17, 23, 0.08);
+}
+
+/* Base Utility Components */
+.qbit-card {
+  background: var(--qbit-surface);
+  border: 1px solid var(--qbit-border);
+  border-radius: var(--qbit-radius-lg);
+  box-shadow: var(--qbit-shadow-card);
+}
+
+.qbit-btn-primary {
+  background: var(--qbit-accent);
+  color: #06281E;
+  font-family: var(--qbit-font-display);
+  font-weight: 700;
+  border-radius: var(--qbit-radius-md);
+  padding: 0.65rem 1.25rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.qbit-btn-primary:hover {
+  background: var(--qbit-accent-hover);
+  box-shadow: var(--qbit-shadow-glow);
+}
+
+.qbit-room-code {
+  font-family: var(--qbit-font-mono);
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: var(--qbit-accent-hover);
+  background: var(--qbit-accent-soft);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: var(--qbit-radius-sm);
+  padding: 0.25rem 0.65rem;
+}

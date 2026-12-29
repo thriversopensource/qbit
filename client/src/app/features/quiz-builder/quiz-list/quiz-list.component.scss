@@ -1,0 +1,105 @@
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-color: var(--qbit-accent);
+
+  p {
+    flex: 1 1 16rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    display: block;
+    color: var(--qbit-text-primary);
+  }
+}
+
+.qbit-error {
+  margin-bottom: 1rem;
+}
+
+ul {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.info {
+  flex: 1 1 16rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  margin-bottom: 0.25rem;
+  font-size: 1.125rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.empty {
+  justify-content: center;
+  padding: 3rem 1rem;
+  color: var(--qbit-text-muted);
+}
+
+@media (max-width: 40rem) {
+  li {
+    padding: 1.1rem;
+  }
+
+  .info {
+    font-size: 0.9rem;
+  }
+
+  .actions {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+
+    > :first-child {
+      flex: 1;
+    }
+
+    > * {
+      padding-inline: 0.9rem;
+    }
+  }
+}
+
+@media (max-width: 24rem) {
+  .actions > * {
+    padding-inline: 0.7rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,75 @@
+<div class="qbit-page">
+  <h1>Profile</h1>
+
+  <section class="qbit-card">
+    <h2>Name</h2>
+    <form [formGroup]="nameForm" (ngSubmit)="rename()">
+      <label class="qbit-field">
+        Display name
+        <input class="qbit-input" formControlName="displayName" autocomplete="nickname" maxlength="24" />
+      </label>
+      <button type="submit" class="qbit-btn-primary" [disabled]="nameForm.invalid || nameForm.pristine || busy()">Save name</button>
+    </form>
+    @if (nameError()) {
+      <p class="qbit-error" role="alert">{{ nameError() }}</p>
+    }
+    @if (nameSaved() && nameForm.pristine) {
+      <p class="ok" role="status">Name saved.</p>
+    }
+  </section>
+
+  <section class="qbit-card">
+    <div>
+      <h2>Email</h2>
+      <p class="current">{{ user()?.email }}</p>
+    </div>
+    @if (user()?.isAdmin) {
+      <p class="qbit-muted">The admin's email is set on the server, so it cannot be changed here.</p>
+    } @else {
+      @if (user()?.pendingEmail; as pending) {
+        <p class="ok" role="status">
+          We sent a link to {{ pending }}. Open it to finish the change. Until then you sign in with your current email.
+        </p>
+      }
+      <form [formGroup]="emailForm" (ngSubmit)="changeEmail()">
+        <label class="qbit-field">
+          New email
+          <input class="qbit-input" type="email" formControlName="email" autocomplete="off" />
+        </label>
+        <label class="qbit-field">
+          Current password
+          <input class="qbit-input" type="password" formControlName="password" autocomplete="current-password" />
+        </label>
+        <button type="submit" class="qbit-btn-primary" [disabled]="emailForm.invalid || busy()">Change email</button>
+      </form>
+      @if (emailError()) {
+        <p class="qbit-error" role="alert">{{ emailError() }}</p>
+      }
+    }
+  </section>
+
+  <section class="qbit-card">
+    <h2>Password</h2>
+    <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+      <!-- Tells password managers which account the new password belongs to. -->
+      <input type="email" autocomplete="username" [value]="user()?.email ?? ''" readonly hidden />
+      <label class="qbit-field">
+        Current password
+        <input class="qbit-input" type="password" formControlName="currentPassword" autocomplete="current-password" />
+      </label>
+      <label class="qbit-field">
+        New password
+        <input class="qbit-input" type="password" formControlName="password" autocomplete="new-password" />
+      </label>
+      <button type="submit" class="qbit-btn-primary" [disabled]="passwordForm.invalid || busy()">Change password</button>
+      <app-password-rules [password]="passwordForm.controls.password.value" />
+    </form>
+    @if (passwordError()) {
+      <p class="qbit-error" role="alert">{{ passwordError() }}</p>
+    }
+    @if (passwordSaved() && passwordForm.pristine) {
+      <p class="ok" role="status">Password changed. Your other devices were signed out.</p>
+    }
+    <p class="qbit-muted">Forgot your current one? <a routerLink="/forgot-password">Get a link by email</a></p>
+  </section>
+</div>

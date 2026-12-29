@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Qbit — Tailwind CSS v4 Theme Configuration (CSS-First @theme)
+   Paste into Angular src/styles.css
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Brand Palette */
+  --color-obsidian: #0D1117;
+  --color-charcoal: #161B22;
+  --color-graphite: #21262D;
+  --color-border-dark: #30363D;
+
+  --color-qbit-emerald: #10B981;
+  --color-qbit-mint: #34D399;
+  --color-qbit-emerald-deep: #059669;
+
+  --color-qbit-text: #F8FAFC;
+  --color-qbit-muted: #8B949E;
+
+  /* Contest Semantic States */
+  --color-state-correct: #10B981;
+  --color-state-warning: #F59E0B;
+  --color-state-danger: #EF4444;
+  --color-state-sync: #38BDF8;
+
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Shadows */
+  --shadow-qbit-glow: 0 0 24px rgba(16, 185, 129, 0.25);
+  --shadow-qbit-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-qbit-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .tabular-timer {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}

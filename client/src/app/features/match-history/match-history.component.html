@@ -1,0 +1,44 @@
+<div class="qbit-page">
+  <header>
+    <h1>Past quizzes</h1>
+    @if (history(); as h) {
+      <p class="total">
+        <strong class="qbit-mono">{{ h.total }}</strong>
+        {{ h.total === 1 ? 'quiz hosted' : 'quizzes hosted' }}
+      </p>
+    }
+  </header>
+
+  @if (history(); as h) {
+    <ul>
+      @for (match of h.matches; track match.roomCode + match.startedAt) {
+        <li>
+          <a class="qbit-card" [routerLink]="['/matches', match.roomCode]">
+            <time class="qbit-mono" [attr.datetime]="match.startedAt">
+              <span class="day">{{ match.startedAt | date: 'd MMM y' }}</span>
+              <span>{{ match.startedAt | date: 'shortTime' }}</span>
+            </time>
+            <span class="info">
+              <span class="title">{{ match.title }}</span>
+              <span class="qbit-muted">
+                {{ match.totalPlayers }} {{ match.totalPlayers === 1 ? 'player' : 'players' }},
+                {{ match.questionCount }} {{ match.questionCount === 1 ? 'question' : 'questions' }} played
+              </span>
+            </span>
+            <span class="open">Report</span>
+          </a>
+        </li>
+      } @empty {
+        <li class="qbit-card empty">Quizzes you host show up here once they finish.</li>
+      }
+    </ul>
+    @if (h.matches.length < h.total) {
+      <button type="button" class="qbit-btn-secondary" [disabled]="busy()" (click)="load()">Show older</button>
+    }
+  } @else if (!error()) {
+    <p class="qbit-muted">Loading past quizzes</p>
+  }
+  @if (error()) {
+    <p class="qbit-error" role="alert">{{ error() }}</p>
+  }
+</div>

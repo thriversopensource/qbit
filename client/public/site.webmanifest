@@ -1,0 +1,20 @@
+{
+  "name": "Qbit \u2014 Live Multiplayer Quiz & Coding Arena",
+  "short_name": "Qbit",
+  "description": "Real-time multiplayer coding & quiz contests powered by server-authoritative timers and instant Redis leaderboards.",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#0D1117",
+  "background_color": "#0D1117",
+  "display": "standalone"
+}

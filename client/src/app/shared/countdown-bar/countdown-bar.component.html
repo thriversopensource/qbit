@@ -1,0 +1,6 @@
+<div class="countdown" [class]="level()" role="timer">
+  <div class="track">
+    <div class="fill" [style.transform]="'scaleX(' + fraction() + ')'"></div>
+  </div>
+  <span class="seconds">{{ seconds() }}s</span>
+</div>

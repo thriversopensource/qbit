@@ -1,0 +1,45 @@
+{
+  "name": "qbit-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "26.15.1",
+    "npm": "12.2.3"
+  },
+  "packageManager": "npm@12.2.3",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"require('fs').cpSync('src/scripts','dist/scripts',{recursive:true,filter:(s)=>!s.endsWith('.ts')})\"",
+    "typecheck": "tsc --noEmit",
+    "start:api": "node dist/index.js",
+    "start:worker": "node dist/worker.js",
+    "seed": "node dist/scripts/seed-quiz.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@socket.io/redis-streams-adapter": "0.3.1",
+    "@socket.io/redis-streams-emitter": "0.1.1",
+    "bcryptjs": "3.0.3",
+    "bullmq": "6.9.3",
+    "express": "5.3.0",
+    "helmet": "9.0.0",
+    "ioredis": "6.2.0",
+    "jsonwebtoken": "9.0.3",
+    "mongoose": "9.13.7",
+    "nodemailer": "11.4.1",
+    "pino": "10.4.0",
+    "socket.io": "4.8.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/jsonwebtoken": "9.0.10",
+    "@types/node": "26.6.12",
+    "@types/nodemailer": "8.0.2",
+    "@types/supertest": "7.2.1",
+    "socket.io-client": "4.8.4",
+    "supertest": "7.3.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
